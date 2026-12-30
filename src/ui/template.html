@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OG Animation — Free AI 3D Video &amp; Animation Studio</title>
+  <meta name="description" content="Create professional 3D animated videos from scripts and chat commands with multi-part PBR models, VFX, cinematic cameras, video recording, and Blender/GLB export." />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <!--OG_STYLES-->
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#1d2129" stroke="#383e4a"/>
+          <path d="M18 7L28 12.8V23.2L18 29L8 23.2V12.8L18 7Z" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M18 7V18M18 18L28 12.8M18 18L8 12.8" stroke="#f59e0b" stroke-width="1.6"/>
+          <circle cx="18" cy="18" r="2.6" fill="#38bdf8"/>
+        </svg>
+        <h1 class="brand-title"><span>OG</span> Animation</h1>
+        <input id="project-title" class="project-name-input" type="text" value="Cyberpunk City Chase" aria-label="Project title" />
+      </div>
+
+      <div class="topbar-mid hide-mobile">
+        <button id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>
+          Undo
+        </button>
+        <button id="btn-redo" class="icon-btn" title="Redo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg>
+        </button>
+        <select id="aspect-select" class="select-pill" aria-label="Aspect ratio">
+          <option value="16:9">16:9 YouTube</option>
+          <option value="9:16">9:16 Reels</option>
+          <option value="1:1">1:1 Square</option>
+        </select>
+        <select id="preset-select" class="select-pill" aria-label="Quick template">
+          <option value="">Templates…</option>
+          <option value="cyberpunk_chase">Cyberpunk Chase</option>
+          <option value="rocket_launch">Rocket Launch</option>
+          <option value="jungle_adventure">Jungle Run</option>
+          <option value="product_ad">Product Ad</option>
+          <option value="dragon_knight">Dragon vs Knight</option>
+          <option value="solar_system">Solar System</option>
+        </select>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-settings" class="icon-btn" title="AI & Studio Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.2.6.8 1 1.5 1H21a2 2 0 110 4h-.09c-.7 0-1.3.4-1.51 1z"/></svg>
+        </button>
+        <button id="btn-export-open" class="icon-btn" title="Export Blender / GLB / Project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hide-mobile">Export</span>
+        </button>
+        <button id="btn-record-video" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+          <span>Record</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Studio Workspace -->
+    <main class="workspace">
+      <!-- Left Panel: Outliner, Models, Sets & FX -->
+      <aside id="left-panel" class="panel panel-left">
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-ltab="scene">Scene</button>
+          <button class="panel-tab" data-ltab="models">Models</button>
+          <button class="panel-tab" data-ltab="sets">Sets &amp; FX</button>
+        </div>
+
+        <div id="ltab-scene" class="panel-body">
+          <div class="section-label">Outliner</div>
+          <div id="outliner-list" style="display:flex;flex-direction:column;gap:5px;"></div>
+
+          <div class="section-label" style="margin-top:8px;">Object Inspector</div>
+          <div id="inspector-panel" class="inspector-box"></div>
+
+          <div class="section-label" style="margin-top:8px;">Titles &amp; Subtitles</div>
+          <div class="inspector-box">
+            <div class="field-row">
+              <label for="inp-title">Title</label>
+              <input id="inp-title" type="text" placeholder="Opening title…" />
+            </div>
+            <div class="field-row">
+              <label for="inp-subtitle">Subtitle</label>
+              <input id="inp-subtitle" type="text" placeholder="Caption / dialogue…" />
+            </div>
+          </div>
+        </div>
+
+        <div id="ltab-models" class="panel-body" style="display:none;">
+          <label class="import-zone" for="model-file-input">
+            <strong>+ Import External 3D Model</strong><br/>
+            <span>.GLB, .GLTF, .OBJ (Sketchfab / Mixamo / Blender)</span>
+            <input id="model-file-input" type="file" accept=".glb,.gltf,.obj" hidden />
+          </label>
+          <div id="model-catalog-grid"></div>
+        </div>
+
+        <div id="ltab-sets" class="panel-body" style="display:none;">
+          <div class="section-label">3D Environments</div>
+          <div id="env-grid" class="preset-grid"></div>
+
+          <div class="section-label" style="margin-top:8px;">Lighting &amp; Mood</div>
+          <div id="mood-grid" class="preset-grid"></div>
+
+          <div class="section-label" style="margin-top:8px;">Camera Track</div>
+          <div class="field-row">
+            <select id="camera-mode-select" style="width:100%;"></select>
+          </div>
+
+          <div class="section-label" style="margin-top:8px;">Render Settings</div>
+          <div class="inspector-box">
+            <div class="field-row">
+              <label for="chk-bloom">Bloom Glow</label>
+              <input id="chk-bloom" type="checkbox" checked />
+            </div>
+            <div class="field-row">
+              <label for="rng-fog">Fog Density</label>
+              <input id="rng-fog" type="range" min="0" max="2.5" step="0.1" value="1" />
+            </div>
+            <div class="field-row">
+              <label for="chk-shadows">Soft Shadows</label>
+              <input id="chk-shadows" type="checkbox" checked />
+            </div>
+            <div class="field-row">
+              <label for="audio-mood-select">Soundtrack</label>
+              <select id="audio-mood-select"></select>
+            </div>
+            <div class="field-row">
+              <label for="chk-voice">Voiceover</label>
+              <input id="chk-voice" type="checkbox" />
+            </div>
+          </div>
+
+          <div class="section-label" style="margin-top:8px;">VFX Emitters</div>
+          <div id="vfx-list" class="vfx-list"></div>
+        </div>
+      </aside>
+
+      <!-- Center: Live 3D WebGL Viewport -->
+      <section class="viewport-wrap">
+        <div id="viewport-stage" class="canvas-stage">
+          <div class="vp-toolbar" role="toolbar" aria-label="Viewport transform tools">
+            <button class="vp-tool active" data-gizmo="orbit" title="Orbit Camera">Orbit</button>
+            <button class="vp-tool" data-gizmo="translate" title="Move Selected">Move</button>
+            <button class="vp-tool" data-gizmo="rotate" title="Rotate Selected">Rotate</button>
+            <button class="vp-tool" data-gizmo="scale" title="Scale Selected">Scale</button>
+            <button id="btn-reset-cam" class="vp-tool" title="Reset View">Reset</button>
+          </div>
+          <div class="vp-hud"><span class="vp-dot"></span><span id="hud-fps">60 FPS</span><span>•</span><span id="hud-objs">0 OBJ</span></div>
+          <div class="vp-overlay-preview">
+            <div id="live-title" class="vp-title-live">OG ANIMATION</div>
+            <div id="live-subtitle" class="vp-sub-live"></div>
+          </div>
+          <div id="rec-banner" class="vp-rec-banner">
+            <span class="rec-dot"></span>
+            <span id="rec-text">Recording 0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Tab Bar -->
+      <nav class="mobile-tabs" aria-label="Studio sections">
+        <button class="mobile-tab active" data-mtab="chat">AI Chat</button>
+        <button class="mobile-tab" data-mtab="models">Models</button>
+        <button class="mobile-tab" data-mtab="scene">Scene</button>
+        <button class="mobile-tab" data-mtab="sets">FX &amp; Cam</button>
+      </nav>
+
+      <!-- Right Panel: Conversational AI Director Chat -->
+      <aside id="right-panel" class="panel panel-right mob-open">
+        <div class="chat-head">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.4h7.6L12 2z"/></svg>
+            AI Director Chat
+          </h2>
+          <span class="chat-sub">FREE • LIVE EDIT</span>
+        </div>
+
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <div class="quick-prompts">
+          <button class="prompt-chip" data-prompt="Ek red sports car aur dragon add karo">Car + Dragon</button>
+          <button class="prompt-chip" data-prompt="Baarish aur bijli add karo, mood storm karo">Rain + Lightning</button>
+          <button class="prompt-chip" data-prompt="Camera drone flyover karo">Drone Shot</button>
+          <button class="prompt-chip" data-prompt="Hero ko dance karwao aur confetti dalo">Dance Party</button>
+          <button class="prompt-chip" data-prompt="Scene 1: Jungle me hero daud raha hai. Scene 2: Aasman me rocket launch aur explosion. Camera low angle karo.">2-Shot Script</button>
+          <button class="prompt-chip" data-prompt='title "MEGA SHOW" likho aur 9:16 reels karo'>Reel Title</button>
+        </div>
+
+        <div class="chat-composer">
+          <div class="composer-row">
+            <textarea id="chat-input" class="chat-input" placeholder='Script ya edit bolo… e.g. "rocket launch add karo aur raat ka time karo"' rows="2"></textarea>
+            <button id="btn-mic" class="mic-btn" title="Voice command">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>
+            </button>
+            <button id="btn-send" class="send-btn" title="Apply to video">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Animation Timeline -->
+    <footer class="timeline">
+      <div class="tl-controls">
+        <div class="tl-group">
+          <button id="btn-play" class="icon-btn active" title="Play / Pause">
+            <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button id="btn-restart" class="icon-btn" title="Restart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          </button>
+          <span id="timecode" class="timecode">00:00.0 / 00:10.0</span>
+        </div>
+        <div class="tl-group">
+          <label class="hide-mobile" style="font-size:11px;color:var(--text-muted);" for="dur-select">Length</label>
+          <select id="dur-select" class="select-pill" style="height:26px;font-size:11px;">
+            <option value="6">6s</option>
+            <option value="10" selected>10s</option>
+            <option value="15">15s</option>
+            <option value="20">20s</option>
+            <option value="30">30s</option>
+          </select>
+          <select id="spd-select" class="select-pill" style="height:26px;font-size:11px;">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+      </div>
+      <div class="tl-track-area">
+        <div class="scrubber-wrap">
+          <input id="tl-scrubber" class="scrubber" type="range" min="0" max="10" step="0.05" value="0" aria-label="Timeline playhead" />
+        </div>
+        <div id="shot-strip" class="shot-strip"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Export / Pro Tools Modal -->
+  <div id="export-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="export-modal-title">Export &amp; Pro Tools</h3>
+        <button id="btn-export-close" class="icon-btn">Close</button>
+      </div>
+      <div id="export-progress-wrap" style="display:none;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;">
+          <span id="export-status-label">Rendering video…</span>
+          <span id="export-pct" style="font-family:var(--mono);color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bar"><div id="export-progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div class="export-grid">
+        <button id="exp-video" class="export-card">
+          <strong>Video File (.webm / .mp4)</strong>
+          <small>Full animated render with audio, title &amp; subtitles burned in</small>
+        </button>
+        <button id="exp-png" class="export-card">
+          <strong>HD Thumbnail (.png)</strong>
+          <small>Instant frame capture of the current 3D viewport</small>
+        </button>
+        <button id="exp-blender" class="export-card">
+          <strong>Blender Script (.py)</strong>
+          <small>Open in Blender 3/4 with lights, PBR materials &amp; camera keyframes</small>
+        </button>
+        <button id="exp-glb" class="export-card">
+          <strong>3D Scene (.glb)</strong>
+          <small>Import into Blender, Unity, Unreal Engine, or Cinema 4D</small>
+        </button>
+        <button id="exp-obj" class="export-card">
+          <strong>Wavefront Mesh (.obj)</strong>
+          <small>Universal 3D geometry export for legacy DCC tools</small>
+        </button>
+        <button id="exp-proj" class="export-card">
+          <strong>Save Project (.oganim.json)</strong>
+          <small>Save scene + shots + chat edits to resume later</small>
+        </button>
+      </div>
+      <label class="import-zone" for="proj-load-input">
+        <strong>Load Saved Project (.oganim.json)</strong>
+        <input id="proj-load-input" type="file" accept=".json,.oganim.json" hidden />
+      </label>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Optional AI Key + Info) -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="settings-modal-title">AI Director Settings</h3>
+        <button id="btn-settings-close" class="icon-btn">Close</button>
+      </div>
+      <div class="inspector-box">
+        <div style="font-size:12px;color:var(--text-dim);">
+          <strong>Free Offline Engine Active:</strong> OG Animation parses Hindi, Hinglish &amp; English scripts with zero API key needed.
+        </div>
+        <div class="field-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+          <label for="inp-gemini-key">Optional Gemini API Key (stored locally on your device only)</label>
+          <input id="inp-gemini-key" type="password" placeholder="Leave blank for free built-in AI engine" />
+        </div>
+        <button id="btn-save-key" class="btn-primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <!--OG_SCRIPTS-->
+</body>
+</html>
